@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPI Payment Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>UPI Payment Simulator</h1>
+        <div class="keypad-container">
+            <input id="receiverInput" type="text" class="receiver-input" placeholder="Receiver UPI ID (scan QR)" />
+            <input id="amountInput" type="text" class="amount-input" placeholder="Enter Amount" readonly />
+            <div class="keypad">
+                <button onclick="pressKey('1')">1</button>
+                <button onclick="pressKey('2')">2</button>
+                <button onclick="pressKey('3')">3</button>
+                <button onclick="pressKey('4')">4</button>
+                <button onclick="pressKey('5')">5</button>
+                <button onclick="pressKey('6')">6</button>
+                <button onclick="pressKey('7')">7</button>
+                <button onclick="pressKey('8')">8</button>
+                <button onclick="pressKey('9')">9</button>
+                <button onclick="clearAmount()">C</button>
+                <button onclick="pressKey('0')">0</button>
+                <button onclick="backspaceAmount()">←</button>
+            </div>
+            <button class="pay-btn" onclick="pay()">Pay</button>
+        </div>
+        <div class="button-group">
+            <button onclick="pay()">Pay</button>
+            <button onclick="crossVerification()">Cross Verification</button>
+            <button onclick="openDisputeMessages()">View Dispute Messages</button>
+        </div>
+        <div id="notifications" class="notifications"></div>
+        <div id="output" class="output"></div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+    function openDisputeMessages() {
+        window.open('dispute_messages.html', '_blank');
+    }
+    </script>
+</body>
+</html>

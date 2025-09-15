@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund Dispute Messages</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Refund Dispute Messages</h1>
+        <div id="disputeList" class="output"></div>
+    </div>
+    <script>
+    const BASE_URL = "http://localhost:8000";
+    async function loadDisputeMessages() {
+        const res = await fetch(BASE_URL + '/dispute-messages/');
+        const data = await res.json();
+        const listDiv = document.getElementById('disputeList');
+        if (!data.length) {
+            listDiv.textContent = 'No dispute messages.';
+            return;
+        }
+        listDiv.innerHTML = data.map(msg =>
+            `<div style='margin-bottom:12px;'>
+                <b>Receiver ID:</b> ${msg.receiver_id}<br>
+                <b>Transaction ID:</b> ${msg.transaction_id}<br>
+                <b>Message:</b> ${msg.message}
+            </div>`
+        ).join('');
+    }
+    loadDisputeMessages();
+    </script>
+</body>
+</html>
